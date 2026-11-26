@@ -4,7 +4,7 @@
 
 Canonical website: https://www.phangan.fyi/
 
-Recorded checks: 37 of 39 links, dated 2026-11-03 to 2026-11-09. 2 links have no recorded check date. Public previews do not prove group activity or joining availability. Independent directory; not an official island authority.
+Recorded checks: 37 of 40 links, dated 2026-11-03 to 2026-11-26. 3 links have no recorded check date. Public previews do not prove group activity or joining availability. Independent directory; not an official island authority.
 
 ## Start here
 
@@ -13,7 +13,8 @@ Recorded checks: 37 of 39 links, dated 2026-11-03 to 2026-11-09. 2 links have no
 
 ## Island communities
 
-- [Housing · Single chat](https://chat.whatsapp.com/CYhHq7oLQ3OForRLPrTAF3?s=cl&p=i&mlu=0): WhatsApp group for homes and housemates.
+- [Панган по-русски](https://phangan.ru/): Местные чаты, афиша и советы для жизни на острове.
+- [Housing · Single chat](https://chat.whatsapp.com/ILSudlwDDGKClsVfn9g4xS?s=cl&p=i&mlu=0): WhatsApp group for homes and housemates.
 - [Housing · Sorted](https://chat.whatsapp.com/C2dB46TxITaD93Fnf27elf?s=cl&p=i&mlu=4&ilr=4&iam=2): Another WhatsApp group for homes and housemates.
 - [Digital nomads](https://chat.whatsapp.com/CYoXgCPgIQ5IyFlYvHyBGC?mode=gi_t): WhatsApp group for remote workers and entrepreneurs.
 - [Buy & sell](https://chat.whatsapp.com/IxaZUt2iE3SJypdLbVHMu5?mode=gi_t): Buy and sell secondhand items on WhatsApp.
