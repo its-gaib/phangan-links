@@ -18,6 +18,8 @@ links = json.loads((ROOT / 'src/links.json').read_text())
 assert len({x['id'] for x in links}) == len(links)
 for x in links:
     for destination in [x, *x.get('additionalLinks', [])]:
+        if destination is not x and 'emoji' not in destination:
+            continue
         if not isinstance(destination.get('emoji'), str) or not destination['emoji'].strip():
             raise ValueError(f"Missing link emoji: {x['id']}")
     description_length = len(x['description'])
@@ -44,6 +46,8 @@ links = featured + regular
 verification = verification_summary(links)
 check_summary = verification_text(verification)
 def emoji_suffix(emoji):
+    if emoji is None:
+        return ''
     return f'<span class="link-emoji" aria-hidden="true">&nbsp;{e(emoji)}</span>'
 
 def card(x, featured=False):
@@ -55,7 +59,7 @@ def card(x, featured=False):
     language = f' lang="{e(x["language"], quote=True)}"' if x.get('language') else ''
     copy = f'<span class="card-copy"{language}><span class="card-title">{e(x["title"])}{emoji_suffix(x["emoji"])}</span><span class="card-description">{e(x["description"])}</span></span><span class="card-arrow" aria-hidden="true">↗</span>'
     if extras:
-        extra_links = ''.join(f'<a href="{e(extra["url"], quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{e(x["title"] + " on " + extra["label"], quote=True)}">{e(extra["label"])}{emoji_suffix(extra["emoji"])} ↗</a>' for extra in extras)
+        extra_links = ''.join(f'<a href="{e(extra["url"], quote=True)}" target="_blank" rel="noopener noreferrer" aria-label="{e(x["title"] + " on " + extra["label"], quote=True)}">{e(extra["label"])}{emoji_suffix(extra.get("emoji"))} ↗</a>' for extra in extras)
         return f'<article class="link-card card-with-links" {data}><a class="card-primary" {destination}>{copy}</a><div class="card-links">{extra_links}</div></article>'
     return f'<a class="link-card {"featured" if featured else ""}" {destination} {data}>{copy}</a>'
 directory_sections = ''.join(
@@ -72,7 +76,7 @@ page = f'''<!doctype html>
 <main id="directory" tabindex="-1"><header class="intro"><h1>Koh Phangan community groups &amp; useful links</h1><p>Find local communities, housing, events and everyday essentials in one independent island directory.</p></header>
 <section class="starting-points" aria-labelledby="start-title"><h2 id="start-title">Start here</h2><div class="featured-grid">{''.join(card(x, True) for x in featured)}</div></section>
 <section class="browse" aria-label="Island links"><span id="link-count" class="sr-only">{len(regular)} links</span><div class="filter-tools" hidden><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="search" type="search" placeholder="Search links" aria-label="Search island links" autocomplete="off"></label><div class="filters" role="group" aria-label="Filter links by category">{''.join(f'<button type="button" data-filter="{key}" aria-pressed="{str(key == "all").lower()}">{label}</button>' for key,label in categories)}</div></div>{directory_sections}<div class="no-results" hidden><h3>No matching links</h3><p>Try another search or category.</p><button type="button" id="reset-search">Show all links</button></div><p class="result-status sr-only" role="status" aria-live="polite"></p></section>
-<footer><div class="footer-links"><a href="https://github.com/its-gaib/phangan-links/issues/new?title=Suggest%20an%20island%20link" target="_blank" rel="noopener noreferrer">Suggest a link{emoji_suffix('💡')}</a><a href="https://github.com/its-gaib/phangan-links/issues/new?title=Report%20an%20outdated%20link" target="_blank" rel="noopener noreferrer">Report a broken link{emoji_suffix('🔧')}</a></div><details><summary>About & credits</summary><p>{e(check_summary)}</p><p>Photo: <a href="https://unsplash.com/photos/oacWGBoBQ98">Elizabeth Gottwald / Unsplash{emoji_suffix('📷')}</a>, used under the <a href="https://unsplash.com/license">Unsplash License{emoji_suffix('📜')}</a>. No ads, analytics or tracking cookies.</p><p><a href="/llms.txt">llms.txt{emoji_suffix('📄')}</a> · <a href="/links.json">JSON directory{emoji_suffix('🗂️')}</a> · <a href="https://github.com/its-gaib/phangan-links">Source code{emoji_suffix('💻')}</a></p></details></footer></main></body></html>'''
+<footer><div class="footer-links"><a href="https://github.com/its-gaib/phangan-links/issues/new?title=Suggest%20an%20island%20link" target="_blank" rel="noopener noreferrer">Suggest a link</a><a href="https://github.com/its-gaib/phangan-links/issues/new?title=Report%20an%20outdated%20link" target="_blank" rel="noopener noreferrer">Report a broken link</a></div><details><summary>About & credits</summary><p>{e(check_summary)}</p><p>Photo: <a href="https://unsplash.com/photos/oacWGBoBQ98">Elizabeth Gottwald / Unsplash</a>, used under the <a href="https://unsplash.com/license">Unsplash License</a>. No ads, analytics or tracking cookies.</p><p><a href="/llms.txt">llms.txt</a> · <a href="/links.json">JSON directory</a> · <a href="https://github.com/its-gaib/phangan-links">Source code</a></p></details></footer></main></body></html>'''
 
 OUT.mkdir(exist_ok=True)
 (OUT/'index.html').write_text(page)
