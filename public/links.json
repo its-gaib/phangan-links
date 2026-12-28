@@ -4,12 +4,12 @@
   "checkedAt": null,
   "verificationSummary": {
     "totalCount": 40,
-    "checkedCount": 37,
-    "missingCheckCount": 3,
+    "checkedCount": 38,
+    "missingCheckCount": 2,
     "earliestCheckedAt": "2026-11-03",
-    "latestCheckedAt": "2026-11-26"
+    "latestCheckedAt": "2026-12-28"
   },
-  "verificationNote": "Recorded checks: 37 of 40 links, dated 2026-11-03 to 2026-11-26. 3 links have no recorded check date. Recorded dates describe entry-level public-page or invitation-preview checks, not group activity, capacity, trustworthiness or successful joining. See repository research for evidence.",
+  "verificationNote": "Recorded checks: 38 of 40 links, dated 2026-11-03 to 2026-12-28. 2 links have no recorded check date. Recorded dates describe entry-level public-page or invitation-preview checks, not group activity, capacity, trustworthiness or successful joining. See repository research for evidence.",
   "links": [
     {
       "id": "todo",
@@ -57,13 +57,14 @@
       "id": "group-0",
       "title": "Housing · Single chat",
       "emoji": "🏠",
-      "url": "https://chat.whatsapp.com/ILSudlwDDGKClsVfn9g4xS?s=cl&p=i&mlu=0",
+      "url": "https://chat.whatsapp.com/EKKPcg8J5mV7WluYk1S7GC",
       "description": "WhatsApp group for homes and housemates.",
       "category": "living",
       "icon": "home",
       "color": "sand",
+      "checkedAt": "2026-12-28",
       "type": "WhatsApp group",
-      "verification": "User-provided invite; public preview, activity and joining unverified",
+      "verification": "Public invite preview titled Housing | Phangan; activity and joining unverified",
       "keywords": "Housing",
       "section": "communities"
     },

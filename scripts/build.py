@@ -11,7 +11,7 @@ from verification import shared_check_date, verification_summary, verification_t
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public'
 SITE = 'https://www.phangan.fyi'
-UPDATED = '2026-11-26'
+UPDATED = '2026-12-28'
 MAX_DESCRIPTION_LENGTH = 61
 e = html.escape
 links = json.loads((ROOT / 'src/links.json').read_text())
